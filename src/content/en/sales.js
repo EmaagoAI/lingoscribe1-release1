@@ -25,6 +25,7 @@ export const sales = {
             options: {
                 minutes: "More minutes",
                 api: "API at volume",
+                agent: "Voice Agent",
                 lingodub: "Dub Studio invite",
                 private: "Private deployment",
                 language: "A new language",
