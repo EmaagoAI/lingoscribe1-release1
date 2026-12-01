@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { CONTACT_EMAIL } from "@/config/routes";
 
 // Forms on the site, sent through Gmail SMTP (EMAIL_USER / EMAIL_PASSWORD in
 // the server's environment):
