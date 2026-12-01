@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-// Forms on the site, emailed to the team through Gmail SMTP (EMAIL_USER /
-// EMAIL_PASSWORD in the server's environment):
+// Forms on the site, sent through Gmail SMTP (EMAIL_USER / EMAIL_PASSWORD in
+// the server's environment):
 //   sales enquiries from /talk-to-sales (the default kind)
 //   native-speaker applications from /native-speakers (kind "speaker")
-const TO = "khubaib.khalid@emaago.com";
+// Each submission goes to the team (CONTACT_TO, else the EMAIL_USER inbox),
+// and the visitor gets a short confirmation. Both come from EMAIL_FROM, which
+// Gmail only keeps if it is a verified "Send mail as" address of EMAIL_USER;
+// otherwise Gmail shows EMAIL_USER as the sender.
+const FROM = process.env.EMAIL_FROM || "LingoScribe <contact@lingoscribe.ai>";
+const TEAM = () => process.env.CONTACT_TO || process.env.EMAIL_USER;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Everything the visitor typed goes into the email as text, never as HTML.
@@ -25,6 +30,10 @@ const KINDS = {
         }),
         valid: (f) => f.name && f.org && EMAIL.test(f.email),
         subject: (f) => `Sales enquiry: ${f.name}, ${f.org}`,
+        thanks: {
+            subject: "We got your message",
+            body: "Thanks for getting in touch with LingoScribe. Our sales team will reply within one working day.",
+        },
         rows: (f) => [
             ["Name", f.name],
             ["Email", f.email],
@@ -41,6 +50,10 @@ const KINDS = {
         }),
         valid: (f) => f.name && f.city && f.languages.length > 0 && EMAIL.test(f.email),
         subject: (f) => `Native speaker: ${f.name}, ${f.languages.join(", ")}`,
+        thanks: {
+            subject: "Thanks for applying to LingoScribe",
+            body: "Thanks for offering to help with your language. We'll be in touch when we have work that fits.",
+        },
         rows: (f) => [
             ["Name", f.name],
             ["Email", f.email],
@@ -67,23 +80,40 @@ export async function POST(request) {
     }
     const rows = kind.rows(form);
 
+    const transporter = nodemailer.createTransport({
+        service: "gmail",
+        auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD },
+    });
+
     try {
-        const transporter = nodemailer.createTransport({
-            service: "gmail",
-            auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD },
-        });
         await transporter.sendMail({
-            from: process.env.EMAIL_USER,
-            to: TO,
+            from: FROM,
+            to: TEAM(),
             replyTo: form.email,
             subject: kind.subject(form).replace(/[\r\n]+/g, " "),
             text: [...rows.map(([k, v]) => `${k}: ${v}`), "", form.message].join("\n"),
             html: `<h2>${kind.heading}</h2>${rows.map(([k, v]) => `<p><strong>${k}:</strong> ${escape(v)}</p>`).join("")}`
                 + (form.message ? `<p><strong>Message:</strong></p><p style="white-space:pre-wrap">${escape(form.message)}</p>` : ""),
         });
-        return NextResponse.json({ success: true });
     } catch (error) {
         console.error(`${kind.heading} failed to send:`, error.message);
         return NextResponse.json({ error: "Failed to send" }, { status: 502 });
     }
+
+    // The visitor's copy. It never repeats their message, so the form can't be
+    // used to send someone else arbitrary text. If it fails, the team still
+    // has the submission, so the visitor still sees success.
+    const greeting = `Hi ${form.name},`;
+    try {
+        await transporter.sendMail({
+            from: FROM,
+            to: form.email,
+            subject: kind.thanks.subject,
+            text: `${greeting}\n\n${kind.thanks.body}\n\nLingoScribe`,
+            html: `<p>${escape(greeting)}</p><p>${kind.thanks.body}</p><p>LingoScribe</p>`,
+        });
+    } catch (error) {
+        console.error(`${kind.heading} confirmation failed to send:`, error.message);
+    }
+    return NextResponse.json({ success: true });
 }
