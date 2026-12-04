@@ -7,8 +7,11 @@ import { initialState, playerReducer } from "./playerState";
 // read whether it's playing, and pause it so two clips never play at once.
 const PlayerContext = createContext(null);
 
-export function PlayerProvider({ children }) {
-    const [state, dispatch] = useReducer(playerReducer, initialState);
+// `recordingId` starts it on a given clip (e.g. the Platform hero's Arabic one)
+// instead of the first.
+export function PlayerProvider({ recordingId, children }) {
+    const [state, dispatch] = useReducer(playerReducer, initialState,
+        (init) => (recordingId ? playerReducer(init, { type: "selectRecording", id: recordingId, auto: true }) : init));
     const audioRef = useRef(null);
     const recording = getRecording(state.recordingId);
 

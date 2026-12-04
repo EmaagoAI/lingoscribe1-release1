@@ -8,6 +8,7 @@ export const MAIN_NAV = [
     { id: "home", href: ROUTES.home, hideOnSelf: true },
     { id: "platform", href: ROUTES.platform },
     { id: "lingodub", href: ROUTES.lingodub },
+    { id: "voiceBots", href: ROUTES.voiceBots },
     { id: "languages", href: ROUTES.languages },
     { id: "developers", href: ROUTES.developers },
     { id: "build", href: ROUTES.build },

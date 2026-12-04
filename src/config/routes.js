@@ -21,6 +21,7 @@ export const ROUTES = {
     buildStory: "/how-we-build#story",
     buildAnywhere: "/how-we-build#anywhere",
     solutions: "/solutions",
+    voiceBots: "/voice-bots",
     trust: "/trust",
     sales: "/talk-to-sales",
     speakers: "/native-speakers",

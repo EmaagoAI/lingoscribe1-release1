@@ -139,6 +139,7 @@
   --animate-grow: grow 700ms var(--ease-soft) backwards;
   --animate-eq: eq 0.8s ease-in-out infinite;
   --animate-breath: breath 3s ease-in-out infinite;
+  --animate-ring: ring 2.4s ease-in-out infinite;
   --animate-blink: blink 900ms ease infinite;
   --animate-ping-soft: ping-soft 2.4s ease-out 1.2s infinite;
   --animate-progress: progress 1s linear both;
@@ -162,6 +163,7 @@
   @keyframes eq { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
   @keyframes breath { 0%, 100% { transform: scaleY(0.32); } 50% { transform: scaleY(1); } }
   @keyframes blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  @keyframes ring { 0%, 60%, 100% { transform: rotate(0); } 8%, 24%, 40% { transform: rotate(-14deg); } 16%, 32%, 48% { transform: rotate(14deg); } }
   @keyframes ping-soft { 0% { box-shadow: 0 0 0 0 var(--glow); } 70% { box-shadow: 0 0 0 22px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
   @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes sweep { from { --sweep: 0deg; } to { --sweep: 360deg; } }

@@ -11,6 +11,7 @@ import { sales } from "./sales";
 import { solutions } from "./solutions";
 import { speakers } from "./speakers";
 import { trust } from "./trust";
+import { voiceBots } from "./voiceBots";
 
-const en = { build, common, developers, home, languages, languagesPage, lingodub, platform, privacy, sales, solutions, speakers, trust };
+const en = { build, common, developers, home, languages, languagesPage, lingodub, platform, privacy, sales, solutions, speakers, trust, voiceBots };
 export default en;

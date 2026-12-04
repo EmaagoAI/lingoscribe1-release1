@@ -1,15 +1,15 @@
 import { ROUTES } from "@/config/routes";
-import { SCREENSHOTS, TTS_LANGUAGES, TTS_VOICES } from "@/data/platform";
+import { STT_OUTPUTS, TTS_LANGUAGES, TTS_VOICES } from "@/data/platform";
+import { SUPPORT } from "@/data/support";
 import { cx } from "@/lib/format";
 import Container from "@/components/ui/Container";
 import Pill from "@/components/ui/Pill";
-import Screenshot from "@/components/ui/Screenshot";
 import { SectionLead, SectionTitle } from "@/components/ui/SectionHeading";
 import StepList from "@/components/ui/StepList";
 import TextLink from "@/components/ui/TextLink";
 
-// The three tools, one after another, each with its words on the left and a
-// picture of it on the right (stacked on small screens).
+// The three tools, one after another, each with its words on the left and
+// what it offers on the right (stacked on small screens).
 //   t   content.platform.tools
 //   tl  content.languages
 export default function ToolsSection({ t, tl }) {
@@ -17,8 +17,12 @@ export default function ToolsSection({ t, tl }) {
     return (
         <section id="tools" aria-labelledby="stt-title" className="bg-soft py-14 md:py-[104px]">
             <Container className="flex flex-col gap-12 md:gap-[72px]">
-                <Tool id="stt-title" copy={stt} columns="lg:grid-cols-[0.8fr_1.2fr]">
-                    <Screenshot image={SCREENSHOTS.speechToText} alt={stt.imageAlt} sizes="(min-width: 1024px) 680px, 100vw" />
+                <Tool id="stt-title" copy={stt}>
+                    <div className="flex flex-col gap-6">
+                        <PillGroup label={stt.languagesLabel} items={SUPPORT.filter((l) => l.stt).map((l) => ({ id: l.id, text: tl.names[l.id] }))} />
+                        <PillGroup label={stt.getsLabel} items={STT_OUTPUTS.map((id) => ({ id, text: stt.gets[id] }))} />
+                        <p className="m-0 text-pretty text-[14.5px] leading-relaxed text-fg-muted">{stt.note}</p>
+                    </div>
                 </Tool>
 
                 <hr className="m-0 border-0 border-t border-rule" />

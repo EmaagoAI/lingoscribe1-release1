@@ -21,7 +21,7 @@ export default function StorySection({ t }) {
                         </video>
                     </div>
                     <figcaption className="text-sm leading-[1.45] text-fg-muted">
-                        {t.video.caption} <span className="rounded bg-chip px-1">{t.video.captionFlag}</span>
+                        {t.video.caption}
                     </figcaption>
                 </figure>
                 <div className="flex flex-col gap-4">
