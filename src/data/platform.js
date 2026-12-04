@@ -9,6 +9,10 @@ export const SCREENSHOTS = {
     speechToText: { src: "/images/platform-speech-to-text.webp", width: 1725, height: 1206 },
 };
 
+// Speech to text: what comes back with each transcript. (Its languages are
+// every live one, from data/support.js.)
+export const STT_OUTPUTS = ["transcript", "translation", "summary", "entities", "speakers", "keywords"];
+
 // Text to speech: the languages it speaks (ids from data/languages.js) and its voices.
 export const TTS_LANGUAGES = ["ur", "ps", "sd", "pa", "bal", "ar", "fa", "en"];
 export const TTS_VOICES = ["male", "female", "clone"];

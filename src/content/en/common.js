@@ -15,6 +15,7 @@ export const common = {
         platform: "Platform",
         developers: "Developers",
         lingodub: "Dub Studio",
+        voiceBots: "Voice bots",
         languages: "Languages",
         build: "How we build",
         openMenu: "Open menu",

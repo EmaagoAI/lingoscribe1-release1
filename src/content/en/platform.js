@@ -13,6 +13,18 @@ export const platform = {
         secondary: "Talk to sales",
         note: "Sign up with Google or email. No card needed.",
         imageAlt: "The Lingoscribe playground turning Urdu speech into Arabic speech, with the Urdu transcript, English and Arabic translations, and male, female or cloned voice options",
+        // The sample result card under the hero. The clip, its transcript and
+        // English come from the Arabic recording in data/recordings.js.
+        demo: {
+            recording: "Your recording · {time}",
+            from: "Arabic",
+            to: "English",
+            transcription: "Transcription · Arabic",
+            translation: "Translation · English",
+            play: "Play the Arabic recording",
+            pause: "Pause",
+            seek: "Jump to a point in the recording",
+        },
     },
 
     tools: {
@@ -20,7 +32,17 @@ export const platform = {
             title: "Speech to text",
             body: "Upload or record a clip and get the transcript in the speaker’s own script. Translation, a summary, names and places, speakers and keywords come with it.",
             link: "Open speech to text",
-            imageAlt: "Lingoscribe speech to text: an Arabic recording with its transcript, English translation and a breakdown of two speakers on a timeline",
+            languagesLabel: "Ten languages, plus five Pashto dialects and Balochi Makrani",
+            getsLabel: "What you get back",
+            gets: {
+                transcript: "Transcript in the speaker’s script",
+                translation: "English translation",
+                summary: "Summary",
+                entities: "Names and places",
+                speakers: "Who spoke when",
+                keywords: "Keywords",
+            },
+            note: "Clips up to 30 seconds in the playground. Longer files go through the API or a team plan.",
         },
         textToSpeech: {
             title: "Text to speech",

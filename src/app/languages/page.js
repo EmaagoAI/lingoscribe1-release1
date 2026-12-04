@@ -23,7 +23,7 @@ export default function LanguagesPage() {
         <>
             <SiteHeader t={common} />
             <main>
-                <PlayerProvider>
+                <PlayerProvider recordingId="pesh">
                     <LanguagesHero t={page} tp={common.player} tl={languages} />
                 </PlayerProvider>
                 <SupportSection t={page.support} tl={languages} />

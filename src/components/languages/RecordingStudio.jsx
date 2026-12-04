@@ -1,5 +1,5 @@
 "use client";
-import { Check } from "lucide-react";
+import { Check, ChevronUp } from "lucide-react";
 import { ROUTES } from "@/config/routes";
 import { RECORDINGS } from "@/data/recordings";
 import { clock, cx, fill } from "@/lib/format";
@@ -27,7 +27,7 @@ export default function RecordingStudio({ t, tp, tl }) {
                 <span aria-hidden="true"
                     className="border-mask pointer-events-none absolute inset-0 animate-orbit rounded-[20px] p-0.5 bg-[conic-gradient(from_var(--orbit-angle),var(--primary),var(--tide),transparent_45%,transparent_60%,var(--primary))]" />
             )}
-            <ClipTabs t={t} tl={tl} />
+            <ClipTabs t={t} tp={tp} tl={tl} />
 
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 px-4 pb-1.5 pt-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-[22px] sm:px-[26px] sm:pt-[18px]">
                 <PlayButton playing={state.playing} onClick={toggle} label={state.playing ? tp.pause : tp.play} size={64}
@@ -41,8 +41,14 @@ export default function RecordingStudio({ t, tp, tl }) {
                 </span>
             </div>
 
-            <Lines t={t} />
-            <Returns t={t} />
+            {state.expanded ? (
+                <div className="animate-fade [animation-duration:520ms]">
+                    <Lines t={t} />
+                    <Returns t={t} />
+                </div>
+            ) : (
+                <p className="m-0 px-4 pt-2 text-[15px] leading-[1.55] text-fg-muted sm:px-[26px]">{t.hint}</p>
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 pb-[22px] pt-[18px] sm:px-[26px]">
                 <span className="text-[14.5px] text-fg-muted">{t.footer}</span>
@@ -53,8 +59,8 @@ export default function RecordingStudio({ t, tp, tl }) {
 }
 
 // One tab per real recording.
-function ClipTabs({ t, tl }) {
-    const { recording, selectRecording } = usePlayer();
+function ClipTabs({ t, tp, tl }) {
+    const { state, recording, selectRecording, collapse } = usePlayer();
     return (
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 pb-1 pt-4 sm:px-[26px] sm:pt-5">
             <div role="group" aria-label={t.choose} className="-mx-4 flex gap-2 overflow-x-auto px-4 py-0.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
@@ -71,7 +77,15 @@ function ClipTabs({ t, tl }) {
                     );
                 })}
             </div>
-            <span className="text-sm text-fg-muted">{t.real}</span>
+            <div className="flex items-center gap-4">
+                <span className="text-sm text-fg-muted">{t.real}</span>
+                {state.expanded && (
+                    <button type="button" onClick={collapse} aria-label={tp.showLessLabel}
+                        className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-rule bg-panel px-3 text-sm font-medium text-fg-muted transition hover:-translate-y-px hover:border-primary sm:px-3.5">
+                        <ChevronUp size={14} aria-hidden="true" /><span className="max-sm:sr-only">{tp.showLess}</span>
+                    </button>
+                )}
+            </div>
         </div>
     );
 }
@@ -134,7 +148,6 @@ function Returns({ t }) {
                     </li>
                 ))}
             </ol>
-            {!state.started && !state.finished && <p className="m-0 text-[15px] leading-[1.55] text-fg-muted">{t.hint}</p>}
             {done("summarise") && (
                 <p className="m-0 animate-fade text-base leading-[1.55] text-fg"><span className="font-semibold">{t.summary}</span> {recording.summary}</p>
             )}

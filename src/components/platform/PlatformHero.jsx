@@ -1,10 +1,9 @@
 import { ROUTES } from "@/config/routes";
-import { SCREENSHOTS } from "@/data/platform";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
-import Screenshot from "@/components/ui/Screenshot";
+import HeroResult from "@/components/platform/HeroResult";
 
-// Platform page opening: the offer, two buttons, and the playground screenshot.
+// Platform page opening: the offer, two buttons, and a sample playground result.
 // `t` is content.platform.hero.
 export default function PlatformHero({ t }) {
     return (
@@ -24,7 +23,7 @@ export default function PlatformHero({ t }) {
                         <span className="text-[14.5px] leading-[1.45] text-fg-muted">{t.note}</span>
                     </div>
                 </div>
-                <Screenshot image={SCREENSHOTS.playground} alt={t.imageAlt} sizes="(min-width: 1280px) 1184px, 100vw" priority />
+                <HeroResult t={t.demo} />
             </Container>
         </section>
     );

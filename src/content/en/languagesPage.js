@@ -24,7 +24,8 @@ export const languagesPage = {
             summarise: "Summarise",
             keywords: "Find keywords",
         },
-        hint: "Press play, or click a line. The transcript, translation, summary and keywords appear as Lingoscribe listens.",
+        // Under the compact player, before it opens.
+        hint: "Press play. The transcript, translation, summary and keywords appear as Lingoscribe listens.",
         summary: "Summary.",
         keywords: "Keywords",
         footer: "Your own audio works the same way, in every tool.",

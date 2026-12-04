@@ -10,18 +10,16 @@ export const build = {
     hero: {
         title: "Built with the people who speak it.",
         body: "Most AI understands a handful of languages. Pakistan alone speaks dozens, and every region sounds different. So we built the data ourselves, with native speakers, and the method now works for any language AI leaves out.",
-        // Bold figure, then the rest of the line.
-        stats: [
-            { value: "{hours} hours", label: "recorded with native speakers" },
-            { value: "{count}+", label: "languages and dialects" },
-        ],
+        primary: "Bring us a language",
+        secondary: "Watch our story",
+        note: "Speak one of these languages?",
+        join: "Join as a native speaker",
     },
 
     story: {
         title: "The story so far",
         video: {
             caption: "Our story in 1 minute 38 seconds.",
-            captionFlag: "[Add English and Urdu captions]",
             fallback: "Your browser can’t play this video.",
         },
         steps: [
