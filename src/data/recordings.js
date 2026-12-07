@@ -199,12 +199,13 @@ export const RECORDINGS = [
         variety: "ar",
         src: "/data/arabic/audio1.mp3",
         duration: 21.49,
+        // `urdu`: the same sentence in Urdu, for the platform hero card (Urdu in, Arabic speech out).
         segments: [
-            { start: 0.0, end: 4.96, text: "ارتفعت الأسعار مرة أخرى هذا الشهر.", translation: "Prices have gone up again this month." },
-            { start: 4.96, end: 8.24, text: "أصبح الطحين والسكر والزيت كلها أغلى من قبل،", translation: "Flour, sugar and oil all cost more than before," },
-            { start: 8.24, end: 10.45, text: "والزبائن يشترون أقل.", translation: "and customers are buying less." },
-            { start: 10.45, end: 13.34, text: "أفكر في فتح المحل في وقت أبكر", translation: "I’m thinking of opening the shop earlier" },
-            { start: 13.34, end: 21.49, text: "لألحق بالعمال الصباحيين وهم في طريقهم إلى المصنع.", translation: "to catch the morning workers on their way to the factory." },
+            { start: 0.0, end: 4.96, text: "ارتفعت الأسعار مرة أخرى هذا الشهر.", translation: "Prices have gone up again this month.", urdu: "اس مہینے قیمتیں پھر بڑھ گئی ہیں۔" },
+            { start: 4.96, end: 8.24, text: "أصبح الطحين والسكر والزيت كلها أغلى من قبل،", translation: "Flour, sugar and oil all cost more than before,", urdu: "آٹا، چینی اور تیل سب پہلے سے مہنگے ہو گئے ہیں،" },
+            { start: 8.24, end: 10.45, text: "والزبائن يشترون أقل.", translation: "and customers are buying less.", urdu: "اور گاہک کم خرید رہے ہیں۔" },
+            { start: 10.45, end: 13.34, text: "أفكر في فتح المحل في وقت أبكر", translation: "I’m thinking of opening the shop earlier", urdu: "میں سوچ رہا ہوں کہ دکان جلدی کھول لوں" },
+            { start: 13.34, end: 21.49, text: "لألحق بالعمال الصباحيين وهم في طريقهم إلى المصنع.", translation: "to catch the morning workers on their way to the factory.", urdu: "تاکہ فیکٹری جاتے ہوئے صبح کے مزدور مل جائیں۔" },
         ],
         summary: "A shop owner says prices are rising and customers are buying less.",
         keywords: ["prices", "customers"],

@@ -20,6 +20,7 @@ export const build = {
         title: "The story so far",
         video: {
             caption: "Our story in 1 minute 38 seconds.",
+            play: "Play our story",
             fallback: "Your browser can’t play this video.",
         },
         steps: [
