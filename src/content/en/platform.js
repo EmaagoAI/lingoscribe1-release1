@@ -13,17 +13,19 @@ export const platform = {
         secondary: "Talk to sales",
         note: "Sign up with Google or email. No card needed.",
         imageAlt: "The Lingoscribe playground turning Urdu speech into Arabic speech, with the Urdu transcript, English and Arabic translations, and male, female or cloned voice options",
-        // The sample result card under the hero. The clip, its transcript and
-        // English come from the Arabic recording in data/recordings.js.
+        // The sample result card under the hero: Urdu speech turned into Arabic speech. The
+        // Urdu, English and Arabic text and the Arabic audio come from the Arabic
+        // recording in data/recordings.js.
         demo: {
-            recording: "Your recording · {time}",
-            from: "Arabic",
-            to: "English",
-            transcription: "Transcription · Arabic",
-            translation: "Translation · English",
-            play: "Play the Arabic recording",
+            from: "Urdu",
+            to: "Arabic",
+            urdu: "Transcription · Urdu",
+            english: "Translation · English",
+            arabic: "Translation · Arabic",
+            speech: "Speech · Arabic",
+            play: "Play the Arabic speech",
             pause: "Pause",
-            seek: "Jump to a point in the recording",
+            seek: "Jump to a point in the speech",
         },
     },
 

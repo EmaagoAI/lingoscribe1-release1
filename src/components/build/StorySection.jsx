@@ -1,26 +1,22 @@
-import { STORY_VIDEO } from "@/data/build";
 import { SPEECH_DATA } from "@/data/home";
 import { fill } from "@/lib/format";
+import StoryVideo from "@/components/build/StoryVideo";
 import Container from "@/components/ui/Container";
 import { SectionTitle } from "@/components/ui/SectionHeading";
 
-// The story video beside the story in six short lines, the list stretched to
-// the video's height on wide screens. `t` is content.build.story.
+// The story video beside the story in six short lines; on wide screens the
+// video frame and the list end at the same height. `t` is content.build.story.
 export default function StorySection({ t }) {
     const hours = SPEECH_DATA.find((d) => d.id === "recorded").hours.toLocaleString("en");
     return (
         <section id="story" aria-labelledby="story-title" className="scroll-mt-20 bg-bg pb-14 md:pb-24">
             <Container className="grid items-stretch gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-14">
-                <figure className="m-0 flex flex-col gap-2.5">
-                    <div className="overflow-hidden rounded-[14px] bg-black">
-                        {/* plays only when asked, so it never moves on its own */}
-                        <video controls preload="none" playsInline poster={STORY_VIDEO.poster}
-                            width={STORY_VIDEO.width} height={STORY_VIDEO.height} className="block aspect-video h-auto w-full bg-black">
-                            <source src={STORY_VIDEO.src} type="video/mp4" />
-                            {t.video.fallback}
-                        </video>
-                    </div>
-                    <figcaption className="text-sm leading-[1.45] text-fg-muted">
+                <figure className="relative m-0 flex flex-col gap-2.5">
+                    {/* on wide screens the black frame grows to the list's height; the
+                        black poster blends into it so the video looks centred, not cropped */}
+                    <StoryVideo t={t.video} />
+                    {/* hangs below the frame on wide screens so the frame and the list end level */}
+                    <figcaption className="text-sm leading-[1.45] text-fg-muted lg:absolute lg:left-0 lg:top-full lg:mt-2.5">
                         {t.video.caption}
                     </figcaption>
                 </figure>
